@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+  learn skill - guide template.
+
+  Fill this in, then run:
+      ~/.claude/skills/learn/scripts/build.sh <this-file> [output.html]
+
+  build.sh inlines the stylesheet and the script, generates the nav
+  from the sections, and validates the result. Until you run it the
+  page is unstyled, which is expected.
+
+  Rules the build depends on:
+    - Every <section> opening tag is on ONE line and carries
+      id="..." and data-nav="Short Label".
+    - Leave the three @marker comments exactly where they are.
+    - Replace every {{PLACEHOLDER}}.
+    - Every <a class="cite" data-cite="key"> has an entry in the
+      #citations block near the bottom of this file.
+-->
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+<style>
+/* @inject styles.css */
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-mark"><span class="dot"></span>{{NAV_MARK}}</span>
+    <!-- @autonav -->
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">{{EYEBROW}}</span>
+    <h1>{{HEADLINE_START}} <span class="grad">{{HEADLINE_ACCENT}}</span>{{HEADLINE_END}}</h1>
+    <p class="hero-lede">
+      {{LEDE}}
+    </p>
+    <div class="hero-meta">
+      <span class="chip">{{CHIP}}</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>{{NUMBER}}</b><span>{{WHAT IT COUNTS}}</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ -->
+<section id="{{section-id}}" data-nav="{{Nav Label}}">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <div>
+      <h2>{{Section title, a claim rather than a noun}}</h2>
+      <p class="sec-sub">{{One or two sentences on what this section settles.}}</p>
+    </div>
+  </div>
+
+  <p class="lede">{{The idea in plain language, before any detail.}}</p>
+
+  <!-- Body: see references/components.md for the full component set. -->
+
+</section>
+
+<!-- Repeat the section block above. Keep .sec-num sequential. -->
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <h5>{{Closing line, the one thing to remember}}</h5>
+      <p>{{Two or three sentences that land the point of the whole guide.}}</p>
+    </div>
+    <div class="links">
+      <span>source</span>
+      {{path/to/source}}
+      <span>{{label}}</span>
+      {{value}}
+    </div>
+  </div>
+</footer>
+
+<!--
+  Citations. Every named thing the guide refers to but does not contain -
+  a ticket, a story, a spec, a sibling document, an RFC - gets an entry
+  here and is written in the prose as:
+
+      <a class="cite" data-cite="story-13">Story 13</a>
+
+  title and body are required. source, tags, flag, url and link are
+  optional. body entries are HTML, so <code> and <strong> work; escape
+  any literal < > & inside them. Delete this block if the guide cites
+  nothing. See references/components.md for the full component.
+-->
+<script type="application/json" id="citations">
+{
+  "{{cite-key}}": {
+    "source": "{{where it lives, shown as the eyebrow}}",
+    "title": "{{the full name of the thing being cited}}",
+    "tags": ["{{short fact}}", "{{short fact}}"],
+    "flag": "{{one word status, or drop the field}}",
+    "body": [
+      "{{What it is and why it matters here, in two or three sentences.}}",
+      "{{Optional second paragraph.}}"
+    ],
+    "url": "{{path or https URL the reader can open}}",
+    "link": "{{call to action, defaults to 'Open the source'}}"
+  }
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<!-- Extra highlight.js grammars beyond the common bundle. Add or remove as the content needs. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/graphql.min.js"></script>
+<script type="module">
+// @inject scripts.js
+</script>
+</body>
+</html>
